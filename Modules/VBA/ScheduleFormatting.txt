@@ -1,0 +1,16 @@
+Sub ScheduleFormatting(sheetName)
+
+Sheets(sheetName).Activate
+
+ActiveSheet.Range("B:B").NumberFormat = "dd-mmm-yy"
+ActiveSheet.Range("C:C").NumberFormat = "dd-mmm-yy"
+
+ActiveSheet.Range("H:H").NumberFormat = "_(* #,##0.00_);_(* (#,##0.00);_(* '-'??_);_(@_)"
+ActiveSheet.Range("M:M").NumberFormat = "_(* #,##0.00_);_(* (#,##0.00);_(* '-'??_);_(@_)"
+ActiveSheet.Range("O:O").NumberFormat = "_(* #,##0.00_);_(* (#,##0.00);_(* '-'??_);_(@_)"
+
+ActiveSheet.Range("W:W").NumberFormat = "yyyy"
+
+ActiveSheet.Range("X:X").NumberFormat = "[$-en-US]mmm/yy;@"
+
+End Sub

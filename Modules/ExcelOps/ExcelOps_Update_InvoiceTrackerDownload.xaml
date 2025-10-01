@@ -1,0 +1,786 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ExcelOps_SAP_Data_Add_To_Queue" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="clr-namespace:Office365_Onedrive_FileOrFolderActivities;assembly=Office365_Onedrive_FileOrFolderActivities" xmlns:oo="clr-namespace:Office365_Onedrive_FileOrFolderActivities.Onedrive_Folder;assembly=Office365_Onedrive_FileOrFolderActivities" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_LogFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="in_CurrentDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="in_scheduleFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="in_dt_ConsolidatedDump" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_ScheduleRows" Type="InArgument(sd:DataRow[])" />
+    <x:Property Name="in_dt_CountryTaxMasterUpdated" Type="InArgument(sd:DataTable)" />
+  </x:Members>
+  <this:ExcelOps_SAP_Data_Add_To_Queue.in_scheduleFilePath>
+    <InArgument x:TypeArguments="x:String" />
+  </this:ExcelOps_SAP_Data_Add_To_Queue.in_scheduleFilePath>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>571,4037</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ExcelOps_SAP_Data_Add_To_Queue_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="90">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.Graph</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Office365_Onedrive_FileOrFolderActivities</x:String>
+      <x:String>Office365_Onedrive_FileOrFolderActivities.Onedrive_File</x:String>
+      <x:String>Office365_Onedrive_FileOrFolderActivities.Onedrive_Folder</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Core.Activities.Orchestrator</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>System.Globalization</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="92">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>Office365_Onedrive_FileOrFolderActivities</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ExcelOps_Update_InvoiceTrackerDownload" sap:VirtualizedContainerService.HintSize="572,3972" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="ui:WorkbookApplication" Name="scheduleWorkbook" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Sap_Data" />
+      <Variable x:TypeArguments="sd:DataRow[]" Name="rows_Filtered_SAP_Data" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="510,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_LogLevel">Info</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_LogMessage">Update Invoice Tracker Download file...</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[in_LogFilePath]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <If Condition="[in_ScheduleRows.Count&gt;0]" DisplayName="If - in_ScheduleRows.Count&gt;0" sap:VirtualizedContainerService.HintSize="510,3616" sap2010:WorkflowViewState.IdRef="If_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Sequence - Add value to queue" sap:VirtualizedContainerService.HintSize="476,3321" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="sd:DataTable" Name="dt_Bulk_SAP_Data" />
+            <Variable x:TypeArguments="x:String" Name="processingInvoiceFileName" />
+            <Variable x:TypeArguments="ui:WorkbookApplication" Name="excelWorkbook" />
+            <Variable x:TypeArguments="sd:DataTable" Name="dt_FinalQueueData" />
+            <Variable x:TypeArguments="x:String" Name="invoiceTrackerFolderPath" />
+            <Variable x:TypeArguments="x:Boolean" Name="isInvoiceTrackerExist" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Assign - Groupby with Document Number" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_12">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataRow[]">[in_ScheduleRows]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataRow[]" xml:space="preserve">[(From x In in_ScheduleRows
+Group x By k=x("Document Number").ToString.Trim Into grp=Group
+Select grp.First).ToArray()]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_LogLevel">Trace</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_LogMessage">Rows found to add value to queue</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[in_LogFilePath]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:CommentOut sap2010:Annotation.AnnotationText="- processingInvoiceTrackerPath" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,94" sap2010:WorkflowViewState.IdRef="CommentOut_6">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="496,285" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign DisplayName="Assign - processingInvoiceTrackerPath" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_7">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[processingInvoiceFileName]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine( Environment.CurrentDirectory,"Data\Processing", in_Config("PassengerTaxRecon_InvoiceTracker_FileName").ToString.Replace("{MMM-YYYY}", in_CurrentDate.AddMonths(-1).ToString("MMM-yyyy")))]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:CopyFile ContinueOnError="{x:Null}" Destination="[processingInvoiceFileName]" DisplayName="Copy - Invoice Tracker Template" sap:VirtualizedContainerService.HintSize="434,52" sap2010:WorkflowViewState.IdRef="CopyFile_3" Overwrite="True" Path="[in_Config(&quot;PassengerTaxRecon_InvoiceTracker_TemplatePath&quot;).ToString.Trim]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CopyFile>
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <ui:GenerateDataTable ColumnSizes="{x:Null}" NewLineSeparator="{x:Null}" Positions="{x:Null}" sap2010:Annotation.AnnotationText="PassengerTaxRecon_BulkAddQueueItems_ScheduleHeaders" AutoDetectTypes="False" CSVParsing="True" ColumnSeparators=";" DataTable="[dt_Bulk_SAP_Data]" DisplayName="Generate Data Table - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="434,243" sap2010:WorkflowViewState.IdRef="GenerateDataTable_2" Input="[in_Config(&quot;PassengerTaxRecon_BulkAddQueueItems_ScheduleHeaders&quot;).ToString.Trim]" UseColumnHeader="True">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:GenerateDataTable>
+          <ui:CommentOut sap2010:Annotation.AnnotationText="- dt_Bulk_SAP_Data" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="CommentOut_7">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="304,156" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign DisplayName="Assign - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="262,64" sap2010:WorkflowViewState.IdRef="Assign_8">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="sd:DataTable">[dt_Bulk_SAP_Data]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="sd:DataTable" xml:space="preserve">[(From x In rows_Filtered_SAP_Data
+Group x By k=x("Document Number").ToString.Trim Into grp=Group
+Let dn = grp(0)("Document Number").tostring.trim
+Let tc = String.Join(", ",grp.Select(Function(t) t("Tax Code").ToString.Trim).ToArray())
+Let dc = grp(0)("Document currency").tostring.trim
+Let rk1 = grp(0)("Reference Key 1 - Month").tostring.trim
+Let rk2 = grp(0)("Reference Key 2 - Country").tostring.trim
+Let rk3 = grp(0)("Reference Key 3-Tax").tostring.trim
+Let tt = String.Join(", ",grp.Select(Function(t) t("Tax type").ToString.Trim).ToArray())
+Let sum1 = grp.Sum(Function(s) If(Information.IsNumeric(s("Amount in doc. curr.").tostring.trim),CDbl(s("Amount in doc. curr.").tostring.trim),CDbl("0"))).ToString
+Let sum2 = grp.Sum(Function(s) If(Information.IsNumeric(s("Value (AED)").tostring.trim),CDbl(s("Value (AED)").tostring.trim),CDbl("0"))).ToString
+Select dt_Bulk_SAP_Data.Rows.Add(New Object(){dn,tc,dc,rk1,rk2,rk3,tt,sum1,sum2})).CopyToDatatable()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <Assign DisplayName="Assign - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_9">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[dt_Bulk_SAP_Data]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataTable" xml:space="preserve">[(From x In in_ScheduleRows
+Let rm = in_CurrentDate.AddMonths(-1).ToString("dd-MM-yyyy")
+Let sm = If(Datetime.TryParseExact(x("Reference Key 1 - Month").ToString.Trim,{"MM-dd-yyyy hh:mm:ss","MM/dd/yyyy hh:mm:ss","dd/MM/yyyy hh:mm:ss","MM-dd-yyyy HH:mm:ss"},system.Globalization.CultureInfo.InvariantCulture,system.Globalization.DateTimeStyles.None,Nothing),Datetime.ParseExact(x("Reference Key 1 - Month").ToString.Trim,{"MM-dd-yyyy hh:mm:ss","MM/dd/yyyy hh:mm:ss","dd/MM/yyyy hh:mm:ss","MM-dd-yyyy HH:mm:ss"},System.Globalization.CultureInfo.InvariantCulture).ToString("dd-MM-yyyy"),x("Reference Key 1 - Month").ToString.Trim)
+Let cc = If((From c In in_dt_CountryTaxMasterUpdated.AsEnumerable
+	 Where c("Country").ToString.Trim.ToUpper = x("Reference Key 2 - Country").ToString.Trim.ToUpper
+	 Select c).Any,
+	(From c In in_dt_CountryTaxMasterUpdated.AsEnumerable
+	 Where c("Country").ToString.Trim.ToUpper = x("Reference Key 2 - Country").ToString.Trim.ToUpper
+	 Select c).First()("Country code 2").ToString.Trim.ToUpper,
+	"Missing_CountryCode")
+Let vnum = x("Offsetting Account").ToString.Trim
+Let vnam = x("Vendor Description").ToString.Trim
+Let dnum = x("Document Number").ToString.Trim 
+Select dt_Bulk_SAP_Data.Rows.Add(New Object(){rm,sm,cc,vnum,vnam,dnum,String.Empty,String.Empty,String.Empty})).CopyToDatatable()]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,52" sap2010:WorkflowViewState.IdRef="CommentOut_9">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="496,194" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign DisplayName="Assign - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_13">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="sd:DataTable">[dt_Bulk_SAP_Data]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="sd:DataTable" xml:space="preserve">[(From x In in_ScheduleRows
+Let h1 = x("Reference Key 3-Tax").ToString.Trim
+Let h2 = x("Offsetting Account").ToString.Trim
+Let h3 = x("Vendor Description").ToString.Trim
+Let h4 = x("Document Number").ToString.Trim
+Let h5 = x("Reference Key 1 - Month").ToString.Trim
+Select dt_Bulk_SAP_Data.Rows.Add(New Object(){h1,h2,h3,h4,h5})).CopyToDatatable()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <ui:CommentOut sap2010:Annotation.AnnotationText="Excel - processingInvoiceTrackerPath" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,94" sap2010:WorkflowViewState.IdRef="CommentOut_8">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,163" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:ExcelApplicationScope Password="{x:Null}" DisplayName="Excel processingInvoiceTrackerPath" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" InstanceCachePeriod="3000" Visible="False" Workbook="[excelWorkbook]" WorkbookPath="[processingInvoiceFileName]">
+                  <ui:ExcelApplicationScope.Body>
+                    <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do - Append and read steps" sap:VirtualizedContainerService.HintSize="378,529" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:ExcelAppendRange DataTable="[dt_Bulk_SAP_Data]" DisplayName="Append Range - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="336,87" sap2010:WorkflowViewState.IdRef="ExcelAppendRange_2" SheetName="Sheet1" />
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Delay_In_MilliSeconds workflow" sap:VirtualizedContainerService.HintSize="336,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_15" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                        <ui:ExcelReadRange AddHeaders="True" DataTable="[dt_FinalQueueData]" DisplayName="Read: &quot;Sheet1&quot;" sap:VirtualizedContainerService.HintSize="336,59" sap2010:WorkflowViewState.IdRef="ExcelReadRange_2" SheetName="Sheet1">
+                          <ui:ExcelReadRange.Range>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" Value="" />
+                            </InArgument>
+                          </ui:ExcelReadRange.Range>
+                        </ui:ExcelReadRange>
+                        <ui:ExcelCloseWorkbook DisplayName="Close excelWorkbook" sap:VirtualizedContainerService.HintSize="336,59" sap2010:WorkflowViewState.IdRef="ExcelCloseWorkbook_2" Workbook="[excelWorkbook]" />
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ExcelApplicationScope.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:ExcelApplicationScope>
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_16" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_LogLevel">Trace</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_LogMessage">["Total number of values found to add into queue: "+dt_Bulk_SAP_Data.Rows.Count.ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[in_LogFilePath]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign sap2010:Annotation.AnnotationText="- Sharepoint path" DisplayName="Assign - invoiceTrackerFolderPaths of Sharepoint" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="Assign_10">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[invoiceTrackerFolderPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("PassengerTaxRecon_CommonSharepointPath").ToString.Trim+"/"+in_Config("PassengerTaxRecon_InvoiceTracker_FolderPath").ToString.Trim.Replace("{YYYY}",in_CurrentDate.AddMonths(-1).ToString("yyyy")).Replace("{MMM}",in_CurrentDate.AddMonths(-1).ToString("MMM"))]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <Assign DisplayName="Assign - processingInvoiceFileName" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_11">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[processingInvoiceFileName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("PassengerTaxRecon_InvoiceTracker_FileName").ToString.Replace("{MMM-YYYY}", in_CurrentDate.AddMonths(-1).ToString("MMM-yyyy"))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <oo:Create_FolderStructure sap2010:Annotation.AnnotationText="- invoiceTrackerFolderPaths Sharepoint" DisplayName="Create_FolderStructure - invoiceTrackerFolderPaths" sap:VirtualizedContainerService.HintSize="434,121" sap2010:WorkflowViewState.IdRef="Create_FolderStructure_3" in_ApplicationID="[in_Config(&quot;O365_ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).ToString.Trim]" in_FolderPaths="[{invoiceTrackerFolderPath}]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString]" in_Tenant="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </oo:Create_FolderStructure>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Modules\Delay\Delay_In_MilliSeconds.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_17" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <o:IsFolderOrFileExists out_DriveItemResults="{x:Null}" sap:VirtualizedContainerService.HintSize="434,192" sap2010:WorkflowViewState.IdRef="IsFolderOrFileExists_2" in_ApplicationID="[in_Config(&quot;O365_ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).ToString.Trim]" in_FolderOrFilePath="[invoiceTrackerFolderPath+&quot;/&quot;+processingInvoiceFileName]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString.Trim]" in_Tenant="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]" out_IsFolderOrFileExists="[isInvoiceTrackerExist]" />
+          <If Condition="[isInvoiceTrackerExist]" DisplayName="If - isInvoiceTrackerExist" sap:VirtualizedContainerService.HintSize="434,403" sap2010:WorkflowViewState.IdRef="If_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <o:Delete_FilesOrFolders sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="Delete_FilesOrFolders_2" in_ApplicationId="[in_Config(&quot;O365_ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).ToString.Trim]" in_IsExactMatch="True" in_OneDriveFilePaths="[{invoiceTrackerFolderPath+&quot;/&quot;+processingInvoiceFileName}]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString.Trim]" in_TenantId="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]" />
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
+          </If>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Delay_In_MilliSeconds workflow" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_18" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <o:Copy_FilesOrFolders out_CopiedDriveItem="{x:Null}" sap:VirtualizedContainerService.HintSize="434,192" sap2010:WorkflowViewState.IdRef="Copy_FilesOrFolders_3" in_ApplicationId="[in_Config(&quot;O365_ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).ToString.Trim]" in_DestinationItemName="[processingInvoiceFileName]" in_OnedriveDestinationPath="[invoiceTrackerFolderPath]" in_OnedriveSourcePath="[in_Config(&quot;PassengerTaxRecon_InvoiceTracker_TemplateSharepointPath&quot;).ToString.Trim]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString]" in_TenantId="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]" />
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Delay_In_MilliSeconds workflow" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_19" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke SharepointOps_Append_Table workflow" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_20" UnSafe="False" WorkflowFileName="Modules\SharepointOps\SharepointOps_Append_Table.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_FileNameWithExtension">[processingInvoiceFileName]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SubFolderPath">[invoiceTrackerFolderPath]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_O365_SecretID">[in_Config("O365_SecretID").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_O365_ApplicationID">[in_Config("O365_ApplicationID").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_O365_TenantID">[in_Config("O365_TenantID").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SharepointUrl">[in_Config("PassengerTaxRecon_Sharepoint_URL").ToString]</InArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Append">[dt_Bulk_SAP_Data]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SheetName">[in_Config("PassengerTaxRecon_InvoiceTracker_SheetName").ToString.Trim]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_21" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="x:String" x:Key="in_LogLevel">Trace</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_LogMessage">["No rows found to add value to queue..."+ Environment.NewLine+"No data to download invoices from SAP"]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[in_LogFilePath]</InArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+        </ui:InvokeWorkflowFile>
+      </If.Else>
+    </If>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="510,52" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="622,3004" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap2010:Annotation.AnnotationText="Filter:-&#xA;1. Logical System = &quot;PECCLNT500&quot;" DisplayName="Assign - rows_Filtered_SAP_Data" sap:VirtualizedContainerService.HintSize="560,125" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataRow[]">[rows_Filtered_SAP_Data]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataRow[]" xml:space="preserve">[(From x In in_dt_ConsolidatedDump.AsEnumerable
+Where x("Logical System").ToString.Trim.ToUpper = "PECCLNT500"
+Select x).ToArray()]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+          <If Condition="[rows_Filtered_SAP_Data.Count&gt;0]" DisplayName="If - rows_Filtered_SAP_Data.Count&gt;0" sap:VirtualizedContainerService.HintSize="560,2728" sap2010:WorkflowViewState.IdRef="If_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Sequence - Add value to queue" sap:VirtualizedContainerService.HintSize="526,2434" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="sd:DataTable" Name="dt_Bulk_SAP_Data" />
+                  <Variable x:TypeArguments="x:String" Name="processingInvoiceFileName" />
+                  <Variable x:TypeArguments="ui:WorkbookApplication" Name="excelWorkbook" />
+                  <Variable x:TypeArguments="sd:DataTable" Name="dt_FinalQueueData" />
+                  <Variable x:TypeArguments="x:String" Name="invoiceTrackerFolderPath" />
+                  <Variable x:TypeArguments="x:Boolean" Name="isInvoiceTrackerExist" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="484,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_LogLevel">Trace</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_LogMessage">Rows found to add value to queue</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[in_LogFilePath]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <ui:CommentOut sap2010:Annotation.AnnotationText="- processingInvoiceTrackerPath" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="484,94" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                  <ui:CommentOut.Body>
+                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="476,243" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign DisplayName="Assign - processingInvoiceTrackerPath" sap:VirtualizedContainerService.HintSize="434,60" sap2010:WorkflowViewState.IdRef="Assign_4">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[processingInvoiceFileName]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine( Environment.CurrentDirectory,"Data\Processing", in_Config("PassengerTaxRecon_InvoiceTracker_FileName").ToString.Replace("{MMM-YYYY}", in_CurrentDate.AddMonths(-1).ToString("MMM-yyyy")))]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:CopyFile ContinueOnError="{x:Null}" Destination="[processingInvoiceFileName]" DisplayName="Copy - Invoice Tracker Template" sap:VirtualizedContainerService.HintSize="434,51" sap2010:WorkflowViewState.IdRef="CopyFile_2" Overwrite="True" Path="[in_Config(&quot;PassengerTaxRecon_InvoiceTracker_TemplatePath&quot;).ToString.Trim]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:CopyFile>
+                    </Sequence>
+                  </ui:CommentOut.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CommentOut>
+                <ui:GenerateDataTable ColumnSizes="{x:Null}" NewLineSeparator="{x:Null}" Positions="{x:Null}" sap2010:Annotation.AnnotationText="PassengerTaxRecon_BulkAddQueueItems_Headers" AutoDetectTypes="False" CSVParsing="True" ColumnSeparators=";" DataTable="[dt_Bulk_SAP_Data]" DisplayName="Generate Data Table - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="484,94" sap2010:WorkflowViewState.IdRef="GenerateDataTable_1" Input="[in_Config(&quot;PassengerTaxRecon_BulkAddQueueItems_Headers&quot;).ToString.Trim]" UseColumnHeader="True">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:GenerateDataTable>
+                <ui:CommentOut sap2010:Annotation.AnnotationText="- dt_Bulk_SAP_Data" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="484,83" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                  <ui:CommentOut.Body>
+                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="304,156" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign DisplayName="Assign - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="262,64" sap2010:WorkflowViewState.IdRef="Assign_3">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="sd:DataTable">[dt_Bulk_SAP_Data]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="sd:DataTable" xml:space="preserve">[(From x In rows_Filtered_SAP_Data
+Group x By k=x("Document Number").ToString.Trim Into grp=Group
+Let dn = grp(0)("Document Number").tostring.trim
+Let tc = String.Join(", ",grp.Select(Function(t) t("Tax Code").ToString.Trim).ToArray())
+Let dc = grp(0)("Document currency").tostring.trim
+Let rk1 = grp(0)("Reference Key 1 - Month").tostring.trim
+Let rk2 = grp(0)("Reference Key 2 - Country").tostring.trim
+Let rk3 = grp(0)("Reference Key 3-Tax").tostring.trim
+Let tt = String.Join(", ",grp.Select(Function(t) t("Tax type").ToString.Trim).ToArray())
+Let sum1 = grp.Sum(Function(s) If(Information.IsNumeric(s("Amount in doc. curr.").tostring.trim),CDbl(s("Amount in doc. curr.").tostring.trim),CDbl("0"))).ToString
+Let sum2 = grp.Sum(Function(s) If(Information.IsNumeric(s("Value (AED)").tostring.trim),CDbl(s("Value (AED)").tostring.trim),CDbl("0"))).ToString
+Select dt_Bulk_SAP_Data.Rows.Add(New Object(){dn,tc,dc,rk1,rk2,rk3,tt,sum1,sum2})).CopyToDatatable()]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </ui:CommentOut.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CommentOut>
+                <Assign DisplayName="Assign - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="484,83" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="sd:DataTable">[dt_Bulk_SAP_Data]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="sd:DataTable" xml:space="preserve">[(From x In rows_Filtered_SAP_Data
+Group x By k=x("Document Number").ToString.Trim Into grp=Group
+Let h1 = grp(0)("Reference Key 2").ToString.Trim
+Let h2 = grp(0)("Offsetting Account").ToString.Trim
+Let h3 = grp(0)("Vendor / Customer Description").ToString.Trim
+Let h4 = grp(0)("Document Number").ToString.Trim
+Select dt_Bulk_SAP_Data.Rows.Add(New Object(){h1,h2,h3,h4})).CopyToDatatable()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:CommentOut sap2010:Annotation.AnnotationText="Excel - processingInvoiceTrackerPath" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="484,94" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+                  <ui:CommentOut.Body>
+                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="476,143" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:ExcelApplicationScope Password="{x:Null}" DisplayName="Excel processingInvoiceTrackerPath" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" Visible="False" Workbook="[excelWorkbook]" WorkbookPath="[processingInvoiceFileName]">
+                        <ui:ExcelApplicationScope.Body>
+                          <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Do - Append and read steps" sap:VirtualizedContainerService.HintSize="378,529" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:ExcelAppendRange DataTable="[dt_Bulk_SAP_Data]" DisplayName="Append Range - dt_Bulk_SAP_Data" sap:VirtualizedContainerService.HintSize="336,87" sap2010:WorkflowViewState.IdRef="ExcelAppendRange_1" SheetName="Sheet1" />
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Delay_In_MilliSeconds workflow" sap:VirtualizedContainerService.HintSize="336,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                              <ui:ExcelReadRange AddHeaders="True" DataTable="[dt_FinalQueueData]" DisplayName="Read: &quot;Sheet1&quot;" sap:VirtualizedContainerService.HintSize="336,59" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" SheetName="Sheet1">
+                                <ui:ExcelReadRange.Range>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <Literal x:TypeArguments="x:String" Value="" />
+                                  </InArgument>
+                                </ui:ExcelReadRange.Range>
+                              </ui:ExcelReadRange>
+                              <ui:ExcelCloseWorkbook DisplayName="Close excelWorkbook" sap:VirtualizedContainerService.HintSize="336,59" sap2010:WorkflowViewState.IdRef="ExcelCloseWorkbook_1" Workbook="[excelWorkbook]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </ui:ExcelApplicationScope.Body>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:ExcelApplicationScope>
+                    </Sequence>
+                  </ui:CommentOut.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CommentOut>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="484,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_LogLevel">Trace</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_LogMessage">["Total number of values found to add into queue: "+dt_Bulk_SAP_Data.Rows.Count.ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[in_LogFilePath]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <Assign sap2010:Annotation.AnnotationText="- Sharepoint path" DisplayName="Assign - invoiceTrackerFolderPaths of Sharepoint" sap:VirtualizedContainerService.HintSize="484,113" sap2010:WorkflowViewState.IdRef="Assign_5">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[invoiceTrackerFolderPath]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[in_Config("PassengerTaxRecon_CommonSharepointPath").ToString.Trim+"/"+in_Config("PassengerTaxRecon_InvoiceTracker_FolderPath").ToString.Trim.Replace("{YYYY}",in_CurrentDate.AddMonths(-1).ToString("yyyy")).Replace("{MMM}",in_CurrentDate.AddMonths(-1).ToString("MMM"))]</InArgument>
+                  </Assign.Value>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Assign>
+                <Assign DisplayName="Assign - processingInvoiceFileName" sap:VirtualizedContainerService.HintSize="484,82" sap2010:WorkflowViewState.IdRef="Assign_6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[processingInvoiceFileName]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[in_Config("PassengerTaxRecon_InvoiceTracker_FileName").ToString.Replace("{MMM-YYYY}", in_CurrentDate.AddMonths(-1).ToString("MMM-yyyy"))]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <oo:Create_FolderStructure sap2010:Annotation.AnnotationText="- invoiceTrackerFolderPaths Sharepoint" DisplayName="Create_FolderStructure - invoiceTrackerFolderPaths" sap:VirtualizedContainerService.HintSize="484,121" sap2010:WorkflowViewState.IdRef="Create_FolderStructure_2" in_ApplicationID="[in_Config(&quot;O365_ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).ToString.Trim]" in_FolderPaths="[{invoiceTrackerFolderPath}]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString]" in_Tenant="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </oo:Create_FolderStructure>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Modules\Delay\Delay_In_MilliSeconds.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="484,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_13" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <o:IsFolderOrFileExists out_DriveItemResults="{x:Null}" sap:VirtualizedContainerService.HintSize="484,192" sap2010:WorkflowViewState.IdRef="IsFolderOrFileExists_1" in_ApplicationID="[in_Config(&quot;ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;SecretID&quot;).ToString.Trim]" in_FolderOrFilePath="[invoiceTrackerFolderPath+&quot;/&quot;+processingInvoiceFileName]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString.Trim]" in_Tenant="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]" out_IsFolderOrFileExists="[isInvoiceTrackerExist]" />
+                <If Condition="[isInvoiceTrackerExist]" DisplayName="If - isInvoiceTrackerExist" sap:VirtualizedContainerService.HintSize="484,52" sap2010:WorkflowViewState.IdRef="If_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If.Then>
+                    <o:Delete_FilesOrFolders sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="Delete_FilesOrFolders_1" in_ApplicationId="[in_Config(&quot;O365_ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).ToString.Trim]" in_IsExactMatch="True" in_OneDriveFilePaths="[{invoiceTrackerFolderPath+&quot;/&quot;+processingInvoiceFileName}]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString.Trim]" in_TenantId="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]" />
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_9" />
+                  </If.Else>
+                </If>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Delay_In_MilliSeconds workflow" sap:VirtualizedContainerService.HintSize="484,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <o:Copy_FilesOrFolders out_CopiedDriveItem="{x:Null}" sap:VirtualizedContainerService.HintSize="484,22" sap2010:WorkflowViewState.IdRef="Copy_FilesOrFolders_2" in_ApplicationId="[in_Config(&quot;O365_ApplicationID&quot;).ToString.Trim]" in_ApplicationSecret="[in_Config(&quot;O365_SecretID&quot;).ToString.Trim]" in_DestinationItemName="[processingInvoiceFileName]" in_OnedriveDestinationPath="[in_Config(&quot;PassengerTaxRecon_InvoiceTracker_TemplateSharepointPath&quot;).ToString.Trim]" in_OnedriveSourcePath="[invoiceTrackerFolderPath]" in_SiteUrl="[in_Config(&quot;PassengerTaxRecon_Sharepoint_URL&quot;).ToString]" in_TenantId="[in_Config(&quot;O365_TenantID&quot;).ToString.Trim]" />
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Delay_In_MilliSeconds workflow" sap:VirtualizedContainerService.HintSize="484,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="Modules\Delay\Delay_In_MilliSeconds.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_Delay_MilliSecond">3000</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke SharepointOps_Append_Table workflow" sap:VirtualizedContainerService.HintSize="484,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Modules\SharepointOps\SharepointOps_Append_Table.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_FileNameWithExtension">[processingInvoiceFileName]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_SubFolderPath">[invoiceTrackerFolderPath]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_O365_SecretID">[in_Config("O365_SecretID").ToString.Trim]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_O365_ApplicationID">[in_Config("O365_ApplicationID").ToString.Trim]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_O365_TenantID">[in_Config("O365_TenantID").ToString.Trim]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_SharepointUrl">[in_Config("PassengerTaxRecon_Sharepoint_URL").ToString]</InArgument>
+                    <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Append">[dt_Bulk_SAP_Data]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_SheetName">[in_Config("PassengerTaxRecon_InvoiceTracker_SheetName").ToString.Trim]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Logging_LogMessage workflow" sap:VirtualizedContainerService.HintSize="350,112" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Modules\Logging\Logging_LogMessage.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_LogLevel">Trace</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_LogMessage">["No rows found to add value to queue..."+ Environment.NewLine+"No data to download invoices from SAP"]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_LogPath">[in_LogFilePath]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </If.Else>
+          </If>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+  </Sequence>
+</Activity>

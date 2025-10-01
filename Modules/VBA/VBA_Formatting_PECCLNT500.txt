@@ -1,0 +1,35 @@
+Sub Formatting(sheetName,totalRowCount)
+
+'Sheet on which formatting has to be done,
+Sheets(sheetName).Activate
+
+
+'Document Date column formatting below,
+ActiveSheet.Range("B2:B" & totalRowCount).NumberFormat = "dd-mmm-yy"
+ActiveSheet.Range("B2:B" & totalRowCount).HorizontalAlignment = xlCenter
+ActiveSheet.Range("B2:B" & totalRowCount).VerticalAlignment = xlCenter
+
+
+'Posting Date column formatting below,
+ActiveSheet.Range("C2:C" & totalRowCount).NumberFormat = "dd-mmm-yy"
+ActiveSheet.Range("C2:C" & totalRowCount).HorizontalAlignment = xlCenter
+ActiveSheet.Range("C2:C" & totalRowCount).VerticalAlignment = xlCenter
+
+
+'Value (AED) column formatting below,
+ActiveSheet.Range("H2:H" & totalRowCount).NumberFormat = "_(* #,##0.00_);_(* -#,##0.00_);_(* ""-""??_);_(@_)"
+
+
+'Amount in doc. curr. column formatting below,
+ActiveSheet.Range("M2:M" & totalRowCount).NumberFormat = "General"
+
+
+'Amount in doc. curr. column formatting below,
+ActiveSheet.Range("O2:O" & totalRowCount).NumberFormat = "General"
+
+
+'Order column formatting below,
+ActiveSheet.Range("AA2:AA" & totalRowCount).NumberFormat = "mmm-yyyy"
+
+
+End Sub

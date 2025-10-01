@@ -1,0 +1,2 @@
+taskkill.exe /f /im excel.exe /fi "USERNAME eq $env:UserName"
+taskkill.exe /f /im saplogon.exe /fi "USERNAME eq $env:UserName"
